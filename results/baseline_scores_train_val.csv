@@ -1,0 +1,86 @@
+game,split,tp,fp,fn,precision,recall,f1
+europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid,train,0,1,3,0.0,0.0,0.0
+italy_serie-a/2016-2017/2017-04-15 - 21-45 Napoli 3 - 0 Udinese,train,0,1,3,0.0,0.0,0.0
+germany_bundesliga/2016-2017/2016-09-23 - 21-30 Dortmund 3 - 1 SC Freiburg,train,2,2,2,0.5,0.5,0.5
+england_epl/2015-2016/2015-09-26 - 19-30 Newcastle Utd 2 - 2 Chelsea,train,1,2,3,0.3333333333333333,0.25,0.28571428571428575
+england_epl/2016-2017/2016-09-24 - 19-30 Arsenal 3 - 0 Chelsea,train,3,5,0,0.375,1.0,0.5454545454545454
+spain_laliga/2015-2016/2015-09-26 - 17-00 Barcelona 2 - 1 Las Palmas,train,2,3,1,0.4,0.6666666666666666,0.5
+europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 Atl. Madrid 2 - 0 Galatasaray,train,0,1,2,0.0,0.0,0.0
+italy_serie-a/2014-2015/2015-05-03 - 21-45 Napoli 3 - 0 AC Milan,train,0,2,3,0.0,0.0,0.0
+germany_bundesliga/2015-2016/2016-04-23 - 16-30 Hertha Berlin 0 - 2 Bayern Munich,train,1,2,1,0.3333333333333333,0.5,0.4
+spain_laliga/2016-2017/2016-10-29 - 17-15 Alaves 1 - 4 Real Madrid,train,1,0,4,1.0,0.2,0.33333333333333337
+spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga,train,3,3,1,0.5,0.75,0.6
+europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,train,3,0,4,1.0,0.42857142857142855,0.6
+europe_uefa-champions-league/2015-2016/2015-09-15 - 21-45 PSV 2 - 1 Manchester United,train,1,6,2,0.14285714285714285,0.3333333333333333,0.2
+england_epl/2016-2017/2016-09-24 - 14-30 Manchester United 4 - 1 Leicester,train,4,2,1,0.6666666666666666,0.8,0.7272727272727272
+italy_serie-a/2016-2017/2017-01-08 - 20-00 AC Milan 1 - 0 Cagliari,train,0,5,1,0.0,0.0,0.0
+spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,train,1,0,4,1.0,0.2,0.33333333333333337
+england_epl/2015-2016/2016-04-09 - 19-30 Manchester City 2 - 1 West Brom,train,3,0,0,1.0,1.0,1.0
+england_epl/2015-2016/2016-03-20 - 19-00 Manchester City 0 - 1 Manchester United,train,0,9,1,0.0,0.0,0.0
+europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Manchester United 1 - 0 CSKA Moscow,train,1,6,0,0.14285714285714285,1.0,0.25
+france_ligue-1/2016-2017/2017-04-22 - 18-00 Paris SG 2 - 0 Montpellier,train,2,7,0,0.2222222222222222,1.0,0.3636363636363636
+italy_serie-a/2016-2017/2017-02-19 - 17-00 Chievo 1 - 3 Napoli,train,1,1,3,0.5,0.25,0.3333333333333333
+spain_laliga/2016-2017/2017-04-08 - 21-45 Malaga 2 - 0 Barcelona,train,2,0,0,1.0,1.0,1.0
+spain_laliga/2016-2017/2017-01-29 - 14-00 Betis 1 - 1 Barcelona,train,2,0,0,1.0,1.0,1.0
+germany_bundesliga/2015-2016/2016-04-16 - 19-30 Bayern Munich 3 - 0 Schalke,train,2,6,1,0.25,0.6666666666666666,0.36363636363636365
+france_ligue-1/2016-2017/2017-03-12 - 23-00 Lorient 1 - 2 Paris SG,train,0,6,3,0.0,0.0,0.0
+italy_serie-a/2016-2017/2016-10-15 - 16-00 Napoli 1 - 3 AS Roma,train,0,1,4,0.0,0.0,0.0
+germany_bundesliga/2015-2016/2015-09-22 - 21-00 Bayern Munich 5 - 1 Wolfsburg,train,3,2,3,0.6,0.5,0.5454545454545454
+england_epl/2015-2016/2015-11-07 - 20-30 Stoke City 1 - 0 Chelsea,train,1,9,0,0.1,1.0,0.18181818181818182
+spain_laliga/2016-2017/2017-04-02 - 17-15 Real Madrid 3 - 0 Alaves,train,1,1,2,0.5,0.3333333333333333,0.4
+italy_serie-a/2016-2017/2017-05-06 - 19-00 Napoli 3 - 1 Cagliari,train,0,5,4,0.0,0.0,0.0
+england_epl/2016-2017/2016-10-29 - 19-30 Crystal Palace 2 - 4 Liverpool,train,3,0,3,1.0,0.5,0.6666666666666666
+spain_laliga/2014-2015/2015-05-09 - 21-00 Real Madrid 2 - 2 Valencia,train,2,1,2,0.6666666666666666,0.5,0.5714285714285715
+france_ligue-1/2016-2017/2016-09-23 - 21-45 Toulouse 2 - 0 Paris SG,train,0,1,2,0.0,0.0,0.0
+europe_uefa-champions-league/2014-2015/2014-12-10 - 22-45 Bayern Munich 3 - 0 CSKA Moscow,train,2,4,1,0.3333333333333333,0.6666666666666666,0.4444444444444444
+spain_laliga/2016-2017/2016-10-15 - 17-15 Barcelona 4 - 0 Dep. La Coruna,train,0,4,4,0.0,0.0,0.0
+spain_laliga/2014-2015/2015-04-28 - 21-00 Barcelona 6 - 0 Getafe,train,2,0,4,1.0,0.3333333333333333,0.5
+europe_uefa-champions-league/2015-2016/2015-11-24 - 22-45 Maccabi Tel Aviv 0 - 4 Chelsea,train,1,8,3,0.1111111111111111,0.25,0.15384615384615383
+italy_serie-a/2016-2017/2017-03-12 - 22-45 Palermo 0 - 3 AS Roma,train,0,1,3,0.0,0.0,0.0
+germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich,train,1,11,2,0.08333333333333333,0.3333333333333333,0.13333333333333333
+england_epl/2016-2017/2016-10-15 - 14-30 Chelsea 3 - 0 Leicester,train,3,1,0,0.75,1.0,0.8571428571428571
+italy_serie-a/2016-2017/2016-12-22 - 22-45 AS Roma 3 - 1 Chievo,train,0,2,4,0.0,0.0,0.0
+spain_laliga/2016-2017/2016-09-17 - 14-00 Leganes 1 - 5 Barcelona,train,4,2,2,0.6666666666666666,0.6666666666666666,0.6666666666666666
+spain_laliga/2016-2017/2017-05-06 - 21-45 Granada CF 0 - 4 Real Madrid,train,2,2,2,0.5,0.5,0.5
+france_ligue-1/2016-2017/2016-12-17 - 19-00 Guingamp 2 - 1 Paris SG,train,0,8,3,0.0,0.0,0.0
+spain_laliga/2016-2017/2017-02-11 - 22-45 Osasuna 1 - 3 Real Madrid,train,1,0,3,1.0,0.25,0.4
+germany_bundesliga/2015-2016/2016-01-31 - 19-30 Bayern Munich 2 - 0 Hoffenheim,train,2,3,0,0.4,1.0,0.5714285714285715
+italy_serie-a/2016-2017/2016-09-25 - 13-30 Torino 3 - 1 AS Roma,train,2,3,2,0.4,0.5,0.4444444444444445
+england_epl/2014-2015/2015-04-11 - 19-30 Burnley 0 - 1 Arsenal,train,0,4,1,0.0,0.0,0.0
+germany_bundesliga/2016-2017/2016-10-22 - 16-30 Ingolstadt 3 - 3 Dortmund,train,2,3,4,0.4,0.3333333333333333,0.3636363636363636
+italy_serie-a/2016-2017/2017-01-21 - 22-45 AC Milan 1 - 2 Napoli,train,2,3,1,0.4,0.6666666666666666,0.5
+germany_bundesliga/2016-2017/2016-09-17 - 16-30 Dortmund 6 - 0 Darmstadt,train,6,2,0,0.75,1.0,0.8571428571428571
+spain_laliga/2016-2017/2017-05-06 - 19-30 Barcelona 4 - 1 Villarreal,train,5,0,0,1.0,1.0,1.0
+europe_uefa-champions-league/2016-2017/2017-02-15 - 22-45 Real Madrid 3 - 1 Napoli,train,2,0,2,1.0,0.5,0.6666666666666666
+italy_serie-a/2016-2017/2016-11-06 - 17-00 Palermo 1 - 2 AC Milan,train,1,4,2,0.2,0.3333333333333333,0.25
+england_epl/2015-2016/2015-10-31 - 15-45 Chelsea 1 - 3 Liverpool,train,3,2,1,0.6,0.75,0.6666666666666665
+spain_laliga/2016-2017/2016-09-10 - 21-30 Barcelona 1 - 2 Alaves,train,3,16,0,0.15789473684210525,1.0,0.2727272727272727
+england_epl/2015-2016/2015-09-26 - 17-00 Liverpool 3 - 2 Aston Villa,train,2,6,3,0.25,0.4,0.3076923076923077
+italy_serie-a/2015-2016/2015-11-22 - 22-45 Inter 4 - 0 Frosinone,train,3,4,1,0.42857142857142855,0.75,0.5454545454545454
+england_epl/2016-2017/2016-10-02 - 18-30 Burnley 0 - 1 Arsenal,train,0,5,1,0.0,0.0,0.0
+europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Gent 1 - 1 Lyon,train,2,5,0,0.2857142857142857,1.0,0.4444444444444445
+england_epl/2015-2016/2016-04-23 - 17-00 Bournemouth 1 - 4 Chelsea,train,3,1,2,0.75,0.6,0.6666666666666665
+england_epl/2014-2015/2015-02-21 - 18-00 Chelsea 1 - 1 Burnley,train,2,22,0,0.08333333333333333,1.0,0.15384615384615385
+europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 Lyon 0 - 1 Valencia,train,0,8,1,0.0,0.0,0.0
+italy_serie-a/2014-2015/2015-05-10 - 21-45 Lazio 1 - 2 Inter,train,1,5,2,0.16666666666666666,0.3333333333333333,0.2222222222222222
+europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Real Madrid 4 - 0 Ludogorets,train,1,1,3,0.5,0.25,0.3333333333333333
+france_ligue-1/2016-2017/2016-12-03 - 19-00 Montpellier 3 - 0 Paris SG,train,1,16,2,0.058823529411764705,0.3333333333333333,0.1
+italy_serie-a/2016-2017/2017-05-20 - 19-00 Chievo 3 - 5 AS Roma,train,0,2,8,0.0,0.0,0.0
+spain_laliga/2016-2017/2016-12-18 - 22-45 Barcelona 4 - 1 Espanyol,train,3,0,2,1.0,0.6,0.7499999999999999
+europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 PSV 2 - 0 Wolfsburg,train,2,31,0,0.06060606060606061,1.0,0.1142857142857143
+spain_laliga/2016-2017/2017-04-26 - 22-30 Dep. La Coruna 2 - 6 Real Madrid,train,5,1,3,0.8333333333333334,0.625,0.7142857142857143
+england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City,val,3,2,0,0.6,1.0,0.7499999999999999
+spain_laliga/2015-2016/2015-08-29 - 23-30 Real Madrid 5 - 0 Betis,val,4,1,1,0.8,0.8,0.8000000000000002
+europe_uefa-champions-league/2015-2016/2015-11-25 - 20-00 CSKA Moscow 0 - 2 Wolfsburg,val,0,2,2,0.0,0.0,0.0
+italy_serie-a/2016-2017/2017-02-19 - 20-00 AS Roma 4 - 1 Torino,val,1,0,4,1.0,0.2,0.33333333333333337
+spain_laliga/2014-2015/2015-05-02 - 21-00 Sevilla 2 - 3 Real Madrid,val,2,25,3,0.07407407407407407,0.4,0.125
+germany_bundesliga/2016-2017/2016-11-19 - 20-30 Dortmund 1 - 0 Bayern Munich,val,1,1,0,0.5,1.0,0.6666666666666666
+germany_bundesliga/2016-2017/2017-04-15 - 16-30 Dortmund 3 - 1 Eintracht Frankfurt,val,3,2,1,0.6,0.75,0.6666666666666665
+europe_uefa-champions-league/2016-2017/2016-11-01 - 22-45 Manchester City 3 - 1 Barcelona,val,0,2,4,0.0,0.0,0.0
+england_epl/2015-2016/2015-08-08 - 19-30 Chelsea 2 - 2 Swansea,val,2,3,2,0.4,0.5,0.4444444444444445
+england_epl/2015-2016/2015-08-23 - 15-30 West Brom 2 - 3 Chelsea,val,2,3,3,0.4,0.4,0.4000000000000001
+italy_serie-a/2016-2017/2016-09-16 - 21-45 Sampdoria 0 - 1 AC Milan,val,1,0,0,1.0,1.0,1.0
+france_ligue-1/2016-2017/2017-03-19 - 23-00 Paris SG 2 - 1 Lyon,val,2,11,1,0.15384615384615385,0.6666666666666666,0.25
+italy_serie-a/2014-2015/2015-04-29 - 21-45 Juventus 3 - 2 Fiorentina,val,1,10,4,0.09090909090909091,0.2,0.12500000000000003
+spain_laliga/2015-2016/2016-05-08 - 18-00 Real Madrid 3 - 2 Valencia,val,1,2,4,0.3333333333333333,0.2,0.25
+spain_laliga/2016-2017/2017-03-12 - 18-15 Dep. La Coruna 2 - 1 Barcelona,val,2,0,1,1.0,0.6666666666666666,0.8
