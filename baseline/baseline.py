@@ -298,6 +298,7 @@ def apply_all():
     table = pd.DataFrame(rows)
     table.to_csv(EVENTS_CSV, index=False)
     scores = pd.DataFrame(scores)
+    scores.to_csv(RESULTS_DIR / "baseline_scores_train_val.csv", index=False)
 
     # ---- checks ----
     print(f"\nthreshold used: {threshold}  (from {THRESHOLD_JSON})")
