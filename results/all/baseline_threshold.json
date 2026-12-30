@@ -1,0 +1,9 @@
+{
+  "threshold": 0.96,
+  "tuned_on": "val",
+  "n_matches": 79,
+  "mean_f1": 0.3448,
+  "mean_precision": 0.3936,
+  "mean_recall": 0.4131,
+  "mean_events_per_match": 5.9
+}

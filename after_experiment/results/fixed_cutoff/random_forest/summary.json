@@ -1,0 +1,27 @@
+{
+  "model": "random_forest",
+  "settings": {
+    "min_samples_leaf": 10,
+    "max_features": 10
+  },
+  "note": "300 trees (100 while choosing the settings), each on a random half of the windows",
+  "cv_ap": 0.3077,
+  "threshold": 0.61,
+  "threshold_at_edge": false,
+  "val_matches": 79,
+  "val_f1": 0.5441,
+  "val_f1_range": [
+    0.4775,
+    0.6083
+  ],
+  "val_precision": 0.5684,
+  "val_recall": 0.6101,
+  "pooled_f1": 0.5784,
+  "events_per_match": 3.67,
+  "goals_found": 166,
+  "goals_missed": 118,
+  "false_alarms": 124,
+  "matches_without_event": 5,
+  "final_fit_seconds": 227.6,
+  "minutes_this_run": 28.6
+}

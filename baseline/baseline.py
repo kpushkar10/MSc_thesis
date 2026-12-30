@@ -1,3 +1,10 @@
+"""O3 loudness baseline: RMS loudness curve per match, threshold tuned on val, events for all matches.
+
+Usage:
+    python baseline/baseline.py curve 0         plots training match 0
+    python baseline/baseline.py detect 0 0.9    tests detect() on training match 0
+    python baseline/baseline.py tune            chooses the threshold on val
+    python baseline/baseline.py apply           detects events in all matches"""
 import json
 import sys
 from pathlib import Path
@@ -11,18 +18,18 @@ from scipy.ndimage import uniform_filter1d
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.append(str(PROJECT_ROOT))
-from utils import utils  # the file utils/utils.py
+from utils import utils
 
-FLOOR_DB = -80.0 # anything quieter than -80 dB counts as -80 dB (same limit as the silence check)
-SMOOTH_WINDOWS = 5 # average over 5 windows = 3 s of audio, so one short noise does not make a peak
-MERGE_S = 60.0     # events less than 60 s apart are one event (a goal = cheer + celebration + replay)
-RESULTS_DIR = Path("results")
+FLOOR_DB = -80.0 # dB floor
+SMOOTH_WINDOWS = 5 # windows in the moving average
+MERGE_S = 60.0     # events closer than this are merged
+RESULTS_DIR = utils.RESULTS_DIR
 
-THRESHOLDS = np.round(np.arange(0.50, 1.00, 0.01), 2)   # the thresholds try
-TUNE_SPLIT = "val"                                       # the threshold is chosen on these matches ONLY
+THRESHOLDS = np.round(np.arange(0.50, 1.00, 0.01), 2)
+TUNE_SPLIT = "val"
 THRESHOLD_JSON = RESULTS_DIR / "baseline_threshold.json" 
 EVENTS_CSV = RESULTS_DIR / "baseline_events.csv"
-USED_SPLITS = ["train", "val", "test"]                   # all 100 chosen matches
+USED_SPLITS = ["train", "val", "test"]
 
 CURVE_COLOR = "#2a78d6"
 GOAL_COLOR = "#eb6834"
@@ -33,36 +40,36 @@ PRECISION_COLOR = "#eb6834"
 RECALL_COLOR = "#1baf7a"
 
 def window_db(audio_file):
-    """Loudness in dB of every window (1s long, every 0.5s) of one half."""
+    """Returns the RMS loudness in dB of every 1 s window (0.5 s hop) of one half."""
     samples, sr = sf.read(str(audio_file), dtype="float32")
     rms = librosa.feature.rms(
         y=samples,
-        frame_length=utils.WINDOW,   # 16000 samples = 1 s
-        hop_length=utils.HOP,        # 8000 samples = 0.5 s
-        center=False,                # window 0 starts at 0 s, the same grid as utils.window_times()
+        frame_length=utils.WINDOW,
+        hop_length=utils.HOP,
+        center=False,
     )[0]
-    floor = 10 ** (FLOOR_DB / 20)                  # -80 dB as an RMS value = 0.0001
+    floor = 10 ** (FLOOR_DB / 20)
     return 20 * np.log10(np.maximum(rms, floor))
 
 def loudness_curve(game):
-    """The 0-1 loudness curve of one match: {1: array, 2: array}, one value per window."""
+    """Returns the smoothed loudness curve of a match, min-max scaled over both halves."""
     db = {half: window_db(utils.audio_path(game, half)) for half in utils.HALVES}
 
-    # smooth: each value becomes the average of itself and its 2 neighbours on each side
+    # moving average over SMOOTH_WINDOWS
     smooth = {half: uniform_filter1d(db[half], size=SMOOTH_WINDOWS, mode="nearest") for half in utils.HALVES}
 
-    # scale to 0-1 using the quietest and loudest moment of the WHOLE match (both halves together)
+    # min-max scale over both halves
     low = min(smooth[half].min() for half in utils.HALVES)
     high = max(smooth[half].max() for half in utils.HALVES)
     return {half: (smooth[half] - low) / (high - low) for half in utils.HALVES}
 
 def plot_curve(game, curve, out_file):
-    """Save a picture of the loudness curve of both halves, with a dashed line at every goal."""
+    """Plots the loudness curve of both halves with the goals marked."""
     goals = utils.load_goals(game)
-    fig, axes = plt.subplots(2, 1, figsize=(14, 6), sharey=True)   # 2 rows: half 1 top, half 2 below
+    fig, axes = plt.subplots(2, 1, figsize=(14, 6), sharey=True)
 
     for ax, half in zip(axes, utils.HALVES):
-        minutes = utils.window_times(len(curve[half])) / 60 # window centres, in minutes
+        minutes = utils.window_times(len(curve[half])) / 60
         ax.plot(minutes, curve[half], color=CURVE_COLOR, linewidth=0.8)
         for goal in goals[half]:
             ax.axvline(goal / 60, color=GOAL_COLOR, linestyle="--", linewidth=1.5)
@@ -75,7 +82,7 @@ def plot_curve(game, curve, out_file):
         ax.grid(axis="y", color=GRID_COLOR, linewidth=0.8)
         ax.tick_params(colors=TEXT_COLOR)
         for side in ["top", "right"]:
-            ax.spines[side].set_visible(False)                      # remove the box lines
+            ax.spines[side].set_visible(False)
 
     axes[-1].set_xlabel("minutes into the half", color=TEXT_COLOR)
     fig.suptitle(game, fontsize=10, color=TEXT_COLOR)
@@ -85,51 +92,49 @@ def plot_curve(game, curve, out_file):
     plt.close(fig)
 
 
-# ---------------- detecting events ----------------
-
 def detect(curve, threshold):
-    """Event times (seconds) in ONE half: the moments where the curve rises above the threshold."""
+    """Returns event start times in one half: stretches above the threshold, merged within 60 s."""
     times = utils.window_times(len(curve))
 
-    # 1. find every stretch above the threshold; remember its start time and its highest value
-    events = []                                   # each item: [start time, highest value]
-    inside = False                                # currelty inside a stretch that is above the threshold?
+    # find stretches above the threshold: [start time, peak]
+    events = []
+    inside = False
     for t, value in zip(times, curve):
-        if value > threshold and not inside:      # the curve just went above: a new stretch starts
+        if value > threshold and not inside:
             events.append([t, value])
             inside = True
-        elif value > threshold:                   # still inside curve & above threshold: keep track of the highest value
+        elif value > threshold:
             events[-1][1] = max(events[-1][1], value)
-        else:                                     # below the threshold: the stretch has ended
+        else:
             inside = False
 
-    # 2. merge events less than 60s apart, keeping the loudest one
+    # merge events closer than MERGE_S, keeping the higher peak
     merged = []
     for t, peak in events:
-        if merged and t - merged[-1][0] < MERGE_S:   # too close to the previous event: same moment
+        if merged and t - merged[-1][0] < MERGE_S:
             if peak > merged[-1][1]:
-                merged[-1] = [t, peak]               # this one is louder, so it replaces the previous one
+                merged[-1] = [t, peak]
         else:
-            merged.append([t, peak])                 # far enough away: a new event
+            merged.append([t, peak])
 
-    return [float(t) for t, peak in merged]          # just the times, as plain Python numbers
+    return [float(t) for t, peak in merged]
 
 
 def detect_match(curve, threshold):
-    """detect() for both halves: {1: [seconds, ...], 2: [seconds, ...]}, the same shape as the goals."""
+    """Runs detect() on both halves."""
     return {half: detect(curve[half], threshold) for half in utils.HALVES}
 
 
 def check_detect():
-    """A made-up curve with known bumps, where we know which events should come out."""
-    curve = np.zeros(1000)          # 1000 windows = about 500 s of silence (value 0)
-    curve[100:110] = 0.90           # bump A: starts at window 100 = 50.5 s
-    curve[140:146] = 0.95           # bump B: starts at 70.5 s, only 20 s after A, and louder
-    curve[400:406] = 0.80           # bump C: starts at 200.5 s
-    curve[700:706] = 0.60           # bump D: starts at 350.5 s, but it is quiet
+    """Checks detect() on a synthetic curve with known events."""
+    curve = np.zeros(1000)
+    curve[100:110] = 0.90
+    curve[140:146] = 0.95
+    curve[400:406] = 0.80
+    curve[700:706] = 0.60
 
     cases = [
-        # (threshold, expected event times,  why)
+        # (threshold, expected events, reason)
         (0.70, [70.5, 200.5],         "A and B merge (B is louder), C stays, D is too quiet"),
         (0.50, [70.5, 200.5, 350.5],  "a lower threshold also catches D"),
         (0.85, [70.5],                "only A and B are above 0.85, and they merge"),
@@ -142,7 +147,7 @@ def check_detect():
 
 
 def check_curve(number):
-    """plot one TRAINING match and see whether goals line up with loud moments."""
+    """Prints and plots the loudness near the goals of one training match."""
     game = utils.games_in("train")[number]
     curve = loudness_curve(game)
     goals = utils.load_goals(game)
@@ -152,7 +157,7 @@ def check_curve(number):
         times = utils.window_times(len(curve[half]))
         print(f"\nhalf {half}: {len(curve[half])} windows, typical loudness {np.median(curve[half]):.2f}")
         for goal in goals[half]:
-            near = np.abs(times - goal) <= 30                       # windows up to 30 s around the goal
+            near = np.abs(times - goal) <= 30
             print(f"  goal at {utils.mmss(goal)}: loudest value within 30 s = {curve[half][near].max():.2f}")
 
     out_file = RESULTS_DIR / f"loudness_curve_train_{number}.png"
@@ -161,7 +166,7 @@ def check_curve(number):
 
 
 def check_detect_on_match(number, threshold):
-    """run detect() on one TRAINING match and score it."""
+    """Runs detect() on one training match and prints its score."""
     game = utils.games_in("train")[number]
     curve = loudness_curve(game)
     goals = utils.load_goals(game)
@@ -176,48 +181,46 @@ def check_detect_on_match(number, threshold):
           f"precision={score['precision']:.2f} recall={score['recall']:.2f} F1={score['f1']:.2f}")
 
 
-# ---------------- tuning the threshold (validation matches only) ----------------
-
 def sweep(split):
-    """Try every threshold on every match of one split. One row per (match, threshold)."""
+    """Scores every threshold on every match of a split."""
     assert split != "test", "never tune on the test matches"
     rows = []
     for game in utils.games_in(split):
-        curve = loudness_curve(game)                 # the slow part, so it is done once per match
+        curve = loudness_curve(game)
         goals = utils.load_goals(game)
         for threshold in THRESHOLDS:
             events = detect_match(curve, threshold)
             score = utils.score_match(goals, events)
-            rows.append({"game": game, "threshold": threshold, **score})   # ** = copy all of score's keys
+            rows.append({"game": game, "threshold": threshold, **score})
         print("scored", game)
     return pd.DataFrame(rows)
 
 
 def summarise(per_match):
-    """Average over the matches: one row per threshold (each match counts the same)."""
-    per_match = per_match.assign(events=per_match["tp"] + per_match["fp"])   # events found per match
+    """Averages precision, recall, F1 and events per threshold over matches."""
+    per_match = per_match.assign(events=per_match["tp"] + per_match["fp"])
     return per_match.groupby("threshold")[["precision", "recall", "f1", "events"]].mean().reset_index()
 
 
 def choose_threshold(summary):
-    """The threshold with the highest mean F1 (if several tie, the lowest of them)."""
+    """Returns the threshold with the best mean F1 (lowest on ties)."""
     best = summary.loc[summary["f1"].idxmax()]
     return float(best["threshold"]), best
 
 
 def plot_sweep(summary, chosen, out_file):
-    """Mean F1, precision and recall against the threshold, with the chosen threshold marked."""
+    """Plots mean F1, precision and recall against the threshold."""
     fig, ax = plt.subplots(figsize=(9, 4.5))
     lines = [("F1", "f1", F1_COLOR), ("precision", "precision", PRECISION_COLOR), ("recall", "recall", RECALL_COLOR)]
     for name, column, color in lines:
         ax.plot(summary["threshold"], summary[column], color=color, linewidth=2, label=name)
         ax.text(summary["threshold"].iloc[-1] + 0.005, summary[column].iloc[-1], name,
-                color=TEXT_COLOR, fontsize=9, va="center")             # name at the right end of the line
+                color=TEXT_COLOR, fontsize=9, va="center")
 
     ax.axvline(chosen, color=TEXT_COLOR, linestyle="--", linewidth=1)
     ax.text(chosen, 1.02, f" chosen {chosen:.2f}", color=TEXT_COLOR, fontsize=9, va="bottom")
 
-    ax.set_xlim(THRESHOLDS[0], THRESHOLDS[-1] + 0.06)                   # room for the line names
+    ax.set_xlim(THRESHOLDS[0], THRESHOLDS[-1] + 0.06)
     ax.set_ylim(0, 1)
     ax.set_xlabel("threshold", color=TEXT_COLOR)
     ax.set_ylabel(f"mean over {TUNE_SPLIT} matches", color=TEXT_COLOR)
@@ -233,12 +236,12 @@ def plot_sweep(summary, chosen, out_file):
 
 
 def tune():
-    """sweep the thresholds on the validation matches, pick the best, save everything."""
+    """Chooses the threshold on val and saves the sweep."""
     per_match = sweep(TUNE_SPLIT)
     summary = summarise(per_match)
     threshold, best = choose_threshold(summary)
 
-    RESULTS_DIR.mkdir(exist_ok=True)
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     per_match.to_csv(RESULTS_DIR / "threshold_sweep_val_per_match.csv", index=False)
     summary.to_csv(RESULTS_DIR / "threshold_sweep_val.csv", index=False)
     plot_sweep(summary, threshold, RESULTS_DIR / "threshold_sweep_val.png")
@@ -261,26 +264,20 @@ def tune():
         print("WARNING: the best threshold is at the edge of the range; try a wider range")
     else:
         print("OK  the best threshold is inside the range, not at an edge")
-    print("saved results/threshold_sweep_val.csv, threshold_sweep_val_per_match.csv, "
+    print(f"saved {RESULTS_DIR}/threshold_sweep_val.csv, threshold_sweep_val_per_match.csv, "
           "threshold_sweep_val.png, baseline_threshold.json")
 
 
-# ---------------- applying the frozen threshold to all matches ----------------
-
 def load_threshold():
-    """It is read from the file, never typed in again."""
+    """Returns the saved threshold."""
     return json.loads(THRESHOLD_JSON.read_text())["threshold"]
 
 
 def apply_all():
-    """detect events in all 100 matches with the frozen threshold, and save them.
-
-    Train and val matches will be scored. Test matches will NOT scored here:
-    they are scored once, at the end, together with the other models (O6)
-    """
+    """Detects events in all matches with the saved threshold; scores train and val only."""
     threshold = load_threshold()
-    rows = []      # one row per detected event
-    scores = []    # one row per scored match (train and val only)
+    rows = []
+    scores = []
 
     for split in USED_SPLITS:
         for game in utils.games_in(split):
@@ -300,7 +297,6 @@ def apply_all():
     scores = pd.DataFrame(scores)
     scores.to_csv(RESULTS_DIR / "baseline_scores_train_val.csv", index=False)
 
-    # ---- checks ----
     print(f"\nthreshold used: {threshold}  (from {THRESHOLD_JSON})")
     print("\nevents per split:")
     print(table.groupby("split").agg(matches=("game", "nunique"), events=("time_s", "size")).to_string())
@@ -322,11 +318,6 @@ def apply_all():
 
 
 if __name__ == "__main__":
-    # usage:
-    #   python baseline/baseline.py curve 0         plot training match 0
-    #   python baseline/baseline.py detect 0 0.9    test detect(), then try it on training match 0
-    #   python baseline/baseline.py tune            choose the threshold on the validation matches
-    #   python baseline/baseline.py apply           detect events in all 100 matches, save them
     action = sys.argv[1]
     number = int(sys.argv[2]) if len(sys.argv) > 2 else 0
     if action == "curve":

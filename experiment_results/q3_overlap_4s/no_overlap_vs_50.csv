@@ -1,0 +1,3 @@
+setup,numbers_per_window,C,cv_ap,threshold,val_f1,precision,recall,events_per_match,goals_found,false_alarms,no_event_matches,f1_difference,difference_low,difference_high,better,worse
+"4 s window, 4 s hop (no overlap)",31,0.1,0.29,0.96,0.4693,0.4378,0.6591,6.06,182,297,1,0.0,0.0,0.0,0,0
+"4 s window, 2 s hop, no smoothing",31,0.1,0.2905,0.98,0.5154,0.5198,0.6334,4.61,177,187,6,0.046,0.0026,0.0891,45,18

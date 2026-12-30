@@ -1,0 +1,27 @@
+{
+  "model": "rms_only",
+  "settings": {
+    "min_samples_leaf": 3,
+    "max_features": 1
+  },
+  "note": "3 of the 31 features: rms_db_mean, rms_db_max, rms_db_std",
+  "cv_ap": 0.1197,
+  "threshold": 0.3,
+  "threshold_at_edge": false,
+  "val_matches": 79,
+  "val_f1": 0.3006,
+  "val_f1_range": [
+    0.2404,
+    0.3637
+  ],
+  "val_precision": 0.2802,
+  "val_recall": 0.4447,
+  "pooled_f1": 0.3219,
+  "events_per_match": 6.39,
+  "goals_found": 127,
+  "goals_missed": 157,
+  "false_alarms": 378,
+  "matches_without_event": 5,
+  "final_fit_seconds": 27.5,
+  "minutes_this_run": 3.8
+}

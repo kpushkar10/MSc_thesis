@@ -1,0 +1,5 @@
+setup,numbers_per_window,C,cv_ap,threshold,val_f1,precision,recall,events_per_match,goals_found,false_alarms,no_event_matches,f1_difference,difference_low,difference_high,better,worse
+"1 s window, 0.5 s hop (current)",31,1e-05,0.189,0.91,0.4675,0.4425,0.6744,6.48,186,326,2,0.0,0.0,0.0,0,0
+stacked ±1 s,93,1e-05,0.2653,0.94,0.4871,0.4809,0.6644,5.92,183,285,1,0.0196,-0.0077,0.0469,29,15
+stacked ±2 s,155,0.0001,0.3302,0.97,0.517,0.5424,0.6307,4.44,172,179,6,0.0495,0.0023,0.0951,43,16
+±5 s blocks,93,0.001,0.4724,0.98,0.5051,0.4935,0.6605,5.41,180,247,2,0.0376,-0.0164,0.0892,42,25

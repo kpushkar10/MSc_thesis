@@ -1,0 +1,27 @@
+{
+  "model": "logistic_regression",
+  "settings": {
+    "C": 0.0001
+  },
+  "note": "1024 YAMNet numbers per window (mean of the 0.96 s patches whose centre is in the window)",
+  "cut_off": "scores scaled per match (median-max)",
+  "cv_ap": 0.29,
+  "threshold": 0.68,
+  "threshold_at_edge": false,
+  "val_matches": 79,
+  "val_f1": 0.5151,
+  "val_f1_range": [
+    0.4608,
+    0.5689
+  ],
+  "val_precision": 0.4996,
+  "val_recall": 0.6479,
+  "pooled_f1": 0.5112,
+  "events_per_match": 5.42,
+  "goals_found": 182,
+  "goals_missed": 102,
+  "false_alarms": 246,
+  "matches_without_event": 0,
+  "final_fit_seconds": 8.7,
+  "minutes_this_run": 26.7
+}

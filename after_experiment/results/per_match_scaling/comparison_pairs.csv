@@ -1,0 +1,10 @@
+compared,f1_difference,low,high,better,worse,verdict
+"logistic_regression, scaled minus logistic_regression, fixed",0.0744,0.0239,0.1266,41,23,clearly better
+"random_forest, scaled minus random_forest, fixed",0.0334,0.0102,0.058,26,8,clearly better
+"svm, scaled minus svm, fixed",0.0508,0.005,0.0983,31,24,clearly better
+"logistic_regression, scaled minus baseline",0.245,0.1697,0.3218,55,16,clearly better
+"random_forest, scaled minus baseline",0.2327,0.154,0.3096,56,15,clearly better
+"svm, scaled minus baseline",0.198,0.1195,0.2792,53,17,clearly better
+"random_forest, scaled minus logistic_regression, scaled",-0.0122,-0.0709,0.0447,30,29,no clear difference
+"svm, scaled minus logistic_regression, scaled",-0.0469,-0.0812,-0.0133,18,34,clearly worse
+"svm, scaled minus random_forest, scaled",-0.0347,-0.0944,0.0261,21,44,no clear difference

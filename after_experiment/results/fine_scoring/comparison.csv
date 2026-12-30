@@ -1,0 +1,8 @@
+model,threshold,f1,precision,recall,pooled_f1,goals_found,goals_missed,false_alarms,events_per_match,no_event_matches
+"logistic_regression, every 2 s",0.87,0.5898,0.6404,0.6527,0.5681,173,111,152,4.1139,0
+"logistic_regression, every 0.5 s",0.86,0.6314,0.6603,0.7031,0.6105,192,92,153,4.3671,0
+"random_forest, every 2 s",0.76,0.5776,0.6257,0.5974,0.5978,162,122,96,3.2658,0
+"random_forest, every 0.5 s",0.71,0.5917,0.6208,0.6404,0.6056,172,112,112,3.5949,0
+"svm, every 2 s",0.84,0.5428,0.5945,0.5931,0.522,154,130,152,3.8734,0
+"svm, every 0.5 s",0.83,0.6163,0.6733,0.6521,0.6024,175,109,122,3.7595,0
+"logistic_regression, TRAINED and scored every 0.5 s",0.86,0.6413,0.6706,0.7132,0.6198,194,90,148,4.3291,0

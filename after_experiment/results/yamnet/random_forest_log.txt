@@ -1,0 +1,93 @@
+
+== random_forest: 649,692 train windows x 1024 numbers, 4,060 goal windows
+  10 settings x 5 folds: 50 fits to do, 0 already done
+    min_samples_leaf=1000, max_features=32  fold 0: AP 0.1550  (61 s)
+    min_samples_leaf=1000, max_features=32  fold 1: AP 0.1779  (57 s)
+    min_samples_leaf=1000, max_features=32  fold 2: AP 0.1490  (56 s)
+    min_samples_leaf=1000, max_features=32  fold 3: AP 0.2169  (58 s)
+    min_samples_leaf=1000, max_features=32  fold 4: AP 0.1812  (58 s)
+    min_samples_leaf=1000, max_features=100  fold 0: AP 0.1652  (188 s)
+    min_samples_leaf=1000, max_features=100  fold 1: AP 0.1804  (197 s)
+    min_samples_leaf=1000, max_features=100  fold 2: AP 0.1501  (189 s)
+    min_samples_leaf=1000, max_features=100  fold 3: AP 0.2159  (196 s)
+    min_samples_leaf=1000, max_features=100  fold 4: AP 0.1884  (199 s)
+    min_samples_leaf=300, max_features=32  fold 0: AP 0.1932  (78 s)
+    min_samples_leaf=300, max_features=32  fold 1: AP 0.2080  (78 s)
+    min_samples_leaf=300, max_features=32  fold 2: AP 0.1760  (76 s)
+    min_samples_leaf=300, max_features=32  fold 3: AP 0.2448  (78 s)
+    min_samples_leaf=300, max_features=32  fold 4: AP 0.2041  (78 s)
+    min_samples_leaf=300, max_features=100  fold 0: AP 0.2093  (240 s)
+    min_samples_leaf=300, max_features=100  fold 1: AP 0.2168  (251 s)
+    min_samples_leaf=300, max_features=100  fold 2: AP 0.1778  (239 s)
+    min_samples_leaf=300, max_features=100  fold 3: AP 0.2508  (245 s)
+    min_samples_leaf=300, max_features=100  fold 4: AP 0.2234  (248 s)
+    min_samples_leaf=100, max_features=32  fold 0: AP 0.2210  (91 s)
+    min_samples_leaf=100, max_features=32  fold 1: AP 0.2314  (89 s)
+    min_samples_leaf=100, max_features=32  fold 2: AP 0.1957  (92 s)
+    min_samples_leaf=100, max_features=32  fold 3: AP 0.2663  (88 s)
+    min_samples_leaf=100, max_features=32  fold 4: AP 0.2347  (86 s)
+    min_samples_leaf=100, max_features=100  fold 0: AP 0.2347  (300 s)
+    min_samples_leaf=100, max_features=100  fold 1: AP 0.2403  (310 s)
+    min_samples_leaf=100, max_features=100  fold 2: AP 0.1986  (305 s)
+    min_samples_leaf=100, max_features=100  fold 3: AP 0.2641  (319 s)
+    min_samples_leaf=100, max_features=100  fold 4: AP 0.2360  (307 s)
+    min_samples_leaf=30, max_features=32  fold 0: AP 0.2402  (101 s)
+    min_samples_leaf=30, max_features=32  fold 1: AP 0.2464  (100 s)
+    min_samples_leaf=30, max_features=32  fold 2: AP 0.2028  (105 s)
+    min_samples_leaf=30, max_features=32  fold 3: AP 0.2678  (99 s)
+    min_samples_leaf=30, max_features=32  fold 4: AP 0.2488  (98 s)
+    min_samples_leaf=30, max_features=100  fold 0: AP 0.2486  (332 s)
+    min_samples_leaf=30, max_features=100  fold 1: AP 0.2479  (304 s)
+    min_samples_leaf=30, max_features=100  fold 2: AP 0.2036  (286 s)
+    min_samples_leaf=30, max_features=100  fold 3: AP 0.2662  (286 s)
+    min_samples_leaf=30, max_features=100  fold 4: AP 0.2588  (300 s)
+    min_samples_leaf=10, max_features=32  fold 0: AP 0.2399  (95 s)
+    min_samples_leaf=10, max_features=32  fold 1: AP 0.2380  (94 s)
+    min_samples_leaf=10, max_features=32  fold 2: AP 0.2093  (91 s)
+    min_samples_leaf=10, max_features=32  fold 3: AP 0.2593  (90 s)
+    min_samples_leaf=10, max_features=32  fold 4: AP 0.2439  (90 s)
+    min_samples_leaf=10, max_features=100  fold 0: AP 0.2462  (315 s)
+    min_samples_leaf=10, max_features=100  fold 1: AP 0.2469  (325 s)
+    min_samples_leaf=10, max_features=100  fold 2: AP 0.1961  (312 s)
+    min_samples_leaf=10, max_features=100  fold 3: AP 0.2548  (372 s)
+    min_samples_leaf=10, max_features=100  fold 4: AP 0.2563  (304 s)
+                                setting  ap_mean  diff_mean  diff_se  not_worse  best  chosen
+ min_samples_leaf=1000, max_features=32   0.1760    -0.0690   0.0080      False False   False
+min_samples_leaf=1000, max_features=100   0.1800    -0.0650   0.0060      False False   False
+  min_samples_leaf=300, max_features=32   0.2052    -0.0398   0.0069      False False   False
+ min_samples_leaf=300, max_features=100   0.2156    -0.0294   0.0041      False False   False
+  min_samples_leaf=100, max_features=32   0.2298    -0.0152   0.0051      False False   False
+ min_samples_leaf=100, max_features=100   0.2347    -0.0103   0.0037      False False   False
+   min_samples_leaf=30, max_features=32   0.2412    -0.0038   0.0023      False False   False
+  min_samples_leaf=30, max_features=100   0.2450     0.0000   0.0000       True  True    True
+   min_samples_leaf=10, max_features=32   0.2381    -0.0069   0.0034      False False   False
+  min_samples_leaf=10, max_features=100   0.2401    -0.0050   0.0019      False False   False
+  chosen: min_samples_leaf=30, max_features=100
+{
+  "model": "random_forest",
+  "settings": {
+    "min_samples_leaf": 30,
+    "max_features": 100
+  },
+  "note": "1024 YAMNet numbers per window; 300 trees (100 while choosing the settings)",
+  "cut_off": "scores scaled per match (median-max)",
+  "cv_ap": 0.245,
+  "threshold": 0.74,
+  "threshold_at_edge": false,
+  "val_matches": 79,
+  "val_f1": 0.5172,
+  "val_f1_range": [
+    0.4545,
+    0.5792
+  ],
+  "val_precision": 0.5633,
+  "val_recall": 0.5667,
+  "pooled_f1": 0.5242,
+  "events_per_match": 3.99,
+  "goals_found": 157,
+  "goals_missed": 127,
+  "false_alarms": 158,
+  "matches_without_event": 0,
+  "final_fit_seconds": 1232.2,
+  "minutes_this_run": 169.9
+}

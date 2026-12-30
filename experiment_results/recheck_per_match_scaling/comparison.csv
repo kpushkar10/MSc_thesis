@@ -1,0 +1,29 @@
+question,fixed_f1,model,threshold,f1,precision,recall,pooled_f1,goals_found,goals_missed,false_alarms,events_per_match,no_event_matches
+Q6 window length (0.5 s hop),0.4675,"1 s window, 0.5 s hop (current)",0.87,0.5727,0.583,0.6748,0.551,181,103,192,4.7215,0
+Q6 window length (0.5 s hop),0.4738,0.5 s window,0.84,0.5717,0.5596,0.7125,0.5475,193,91,228,5.3291,0
+Q6 window length (0.5 s hop),0.4996,2 s window,0.85,0.6161,0.6349,0.7104,0.5969,194,90,172,4.6329,0
+Q6 window length (0.5 s hop),0.5161,4 s window,0.86,0.6413,0.6706,0.7132,0.6198,194,90,148,4.3291,0
+"Q3 overlap, 1 s windows",0.4675,"1 s window, 0.5 s hop (current)",0.87,0.5727,0.583,0.6748,0.551,181,103,192,4.7215,0
+"Q3 overlap, 1 s windows",0.4781,"1 s window, 1 s hop (no overlap)",0.88,0.5886,0.6395,0.6302,0.5734,170,114,139,3.9114,0
+"Q3 overlap, 4 s windows",0.5154,"4 s window, 2 s hop, no smoothing",0.87,0.5898,0.6404,0.6527,0.5681,173,111,152,4.1139,0
+"Q3 overlap, 4 s windows",0.4693,"4 s window, 4 s hop (no overlap)",0.85,0.5281,0.5497,0.6355,0.5083,169,115,212,4.8228,0
+"Q3 overlap, 4 s windows",0.482,"4 s window, 2 s hop, 3 windows averaged",0.86,0.6126,0.6435,0.685,0.5994,187,97,153,4.3038,0
+"Q3 overlap, 4 s windows",0.5161,4 s window,0.86,0.6413,0.6706,0.7132,0.6198,194,90,148,4.3291,0
+"Q7 context, 1 s windows",0.4675,"1 s window, 0.5 s hop (current)",0.87,0.5727,0.583,0.6748,0.551,181,103,192,4.7215,0
+"Q7 context, 1 s windows",0.4871,stacked ±1 s,0.85,0.5938,0.5837,0.7317,0.5645,197,87,217,5.2405,0
+"Q7 context, 1 s windows",0.517,stacked ±2 s,0.86,0.6013,0.6368,0.6722,0.5791,183,101,165,4.4051,0
+"Q7 context, 1 s windows",0.5051,±5 s blocks,0.9,0.5286,0.6509,0.525,0.5249,132,152,87,2.7722,0
+"Q6 + Q7 combined, against the 4 s window",0.5161,4 s window,0.86,0.6413,0.6706,0.7132,0.6198,194,90,148,4.3291,0
+"Q6 + Q7 combined, against the 4 s window",0.5296,4 s window + stacked ±2 s,0.87,0.5693,0.6121,0.6387,0.5543,166,118,149,3.9873,0
+"Q7 context, 4 s windows",0.5154,"4 s window, 2 s hop, no smoothing",0.87,0.5898,0.6404,0.6527,0.5681,173,111,152,4.1139,0
+"Q7 context, 4 s windows",0.5333,"4 s window, 2 s hop, neighbours ±3 s",0.84,0.5689,0.5922,0.6742,0.5524,182,102,193,4.7468,0
+final choice against the first setup,0.4675,"1 s window, 0.5 s hop (current)",0.87,0.5727,0.583,0.6748,0.551,181,103,192,4.7215,0
+final choice against the first setup,0.5154,"4 s window, 2 s hop, no smoothing",0.87,0.5898,0.6404,0.6527,0.5681,173,111,152,4.1139,0
+Q8 features,0.303,logistic_regression: rms_only,0.95,0.3756,0.4299,0.4634,0.3359,130,154,360,6.2025,0
+Q8 features,0.4129,logistic_regression: mfcc_only,0.89,0.4802,0.5215,0.5494,0.466,144,140,190,4.2278,0
+Q8 features,0.4359,logistic_regression: mfcc_no_loudness,0.85,0.4737,0.4669,0.6074,0.4384,162,122,293,5.7595,0
+Q8 features,0.5154,logistic_regression: all_features,0.87,0.5898,0.6404,0.6527,0.5681,173,111,152,4.1139,0
+Q8 features,0.3006,random_forest: rms_only,0.62,0.3439,0.3743,0.4133,0.3442,116,168,274,4.9367,0
+Q8 features,0.4992,random_forest: mfcc_only,0.72,0.5335,0.5561,0.6052,0.553,159,125,132,3.6835,0
+Q8 features,0.49,random_forest: mfcc_no_loudness,0.78,0.5289,0.587,0.5546,0.5582,151,133,106,3.2532,0
+Q8 features,0.5441,random_forest: all_features,0.76,0.5776,0.6257,0.5974,0.5978,162,122,96,3.2658,0

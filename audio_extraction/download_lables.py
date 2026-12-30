@@ -1,7 +1,4 @@
-"""
-Downloads lables
-Selects 100 matches. Splits in to train, val, test (70/15/15)
-"""
+"""Downloads the SoccerNet labels and selects 100 matches split 70/15/15 by league."""
 import json
 from pathlib import Path
 
@@ -11,25 +8,25 @@ from SoccerNet.utils import getListGames
 
 from sklearn.model_selection import train_test_split
 
-LABELS_DIR = Path("data/labels")   # all the label will be saved here, every game will have it's own folder
-GAMES_CSV = Path("games.csv") # to store info abt every game
+LABELS_DIR = Path("data/labels")
+GAMES_CSV = Path("games.csv")
 MATCHES_CSV = Path("matches_100.csv")
 
 N_MATCHES = 100
-N_TRAIN = 70 # how many go to training (the other 30 become 15 val + 15 test)
+N_TRAIN = 70
 SEED = 42
 
 def download_labels():
-    """Download Labels-v2.json for every SoccerNet game """
+    """Downloads Labels-v2.json for every SoccerNet game."""
     if Path.exists(LABELS_DIR):
         print("Lables already downloaded!!")
         return
     
     snapshot_download(
-        repo_id="SoccerNet/SN-Labels",        # the Hugging Face dataset that holds all SoccerNet labels
-        repo_type="dataset",                  # it is a dataset, not a model
-        allow_patterns=["*/Labels-v2.json"],  # only fetch the Labels-v2.json files, nothing else
-        local_dir=LABELS_DIR,                 # save them under data/labels/
+        repo_id="SoccerNet/SN-Labels",
+        repo_type="dataset",
+        allow_patterns=["*/Labels-v2.json"],
+        local_dir=LABELS_DIR,
     )
 
 def game_row(game):
@@ -40,53 +37,52 @@ def game_row(game):
     labelled_goals = sum(1 for a in labels["annotations"] if a["label"] == "Goal")
 
     return {
-        "game": game, #id
+        "game": game,
         "league": league,
         "season": season,
         "home": labels["gameHomeTeam"],
         "away": labels["gameAwayTeam"],
         "score": labels["gameScore"],
-        "score_goals": int(home_goals) + int(away_goals),   # goals according to the final score
-        "labelled_goals": labelled_goals,                   # goals in the labels
+        "score_goals": int(home_goals) + int(away_goals),
+        "labelled_goals": labelled_goals,
     }
 
 def choose_and_split(eligible_matches):
-    """Pick N_MATCHES games and split them 70/15/15. Every league keeps its share in each part."""
-    # 1. 100 chosen games, 330 left over as reserves
+    """Picks N_MATCHES games and splits them 70/15/15, stratified by league."""
+    # chosen games and reserves
     chosen_matches, reserve = train_test_split(
         eligible_matches,
         train_size = N_MATCHES,
-        stratify = eligible_matches["league"],    # each league gets its fair share of the 100
-        random_state = SEED,              # same seed -> same choice every time
+        stratify = eligible_matches["league"],
+        random_state = SEED,
     )
 
-    # 2. the 100 chosen games: 70 train, 30 left over
+    # chosen games: train and the rest
     train, rest = train_test_split(
         chosen_matches, train_size=N_TRAIN, stratify=chosen_matches["league"], random_state=SEED,
     )
 
-    # 3. the 30 left over: 15 validation, 15 test
+    # the rest: val and test
     val, test = train_test_split(
         rest, test_size=0.5, stratify=rest["league"], random_state=SEED,
     )
 
-    # put the four parts back into one table, with a column saying which part each game is in
     return pd.concat([
         train.assign(split="train"),
         val.assign(split="val"),
         test.assign(split="test"),
-        reserve.assign(split="reserve"),   # spares, used only if a chosen game has broken audio
+        reserve.assign(split="reserve"),
     ])
 
 if __name__ == "__main__":
     download_labels()
 
-    games = getListGames(["train", "valid", "test"])   # all 500 games labels
+    games = getListGames(["train", "valid", "test"])
     table = pd.DataFrame([game_row(g) for g in games])
 
-    is_goalless = table["score_goals"] == 0 # 0-0 games
-    is_mismatch = table["labelled_goals"] != table["score_goals"] # labels and actual score disagree
-    table["eligible"] = ~is_goalless & ~is_mismatch # keeping only games with goals
+    is_goalless = table["score_goals"] == 0
+    is_mismatch = table["labelled_goals"] != table["score_goals"]
+    table["eligible"] = ~is_goalless & ~is_mismatch
 
     table.to_csv(GAMES_CSV, index=False)
 
@@ -100,8 +96,7 @@ if __name__ == "__main__":
     print()
     print("saved", GAMES_CSV)
 
-    # choose 100 matches and split them
-    eligible_matches = table[table["eligible"]].drop(columns="eligible")   # the 430 usable games
+    eligible_matches = table[table["eligible"]].drop(columns="eligible")
     matches = choose_and_split(eligible_matches)
     matches.to_csv(MATCHES_CSV, index=False)
 

@@ -1,0 +1,105 @@
+
+== svm: 649,692 train windows x 1024 numbers, 4,060 goal windows
+  12 settings x 5 folds: 60 fits to do, 0 already done
+    gamma=1e-05, C=0.1  fold 3: AP 0.1912  (2729 s)
+    gamma=1e-05, C=0.1  fold 2: AP 0.1337  (2764 s)
+    gamma=1e-05, C=0.1  fold 0: AP 0.1526  (3026 s)
+    gamma=1e-05, C=0.1  fold 1: AP 0.1391  (3145 s)
+    gamma=1e-05, C=1  fold 0: AP 0.2472  (1924 s)
+    gamma=1e-05, C=1  fold 1: AP 0.2197  (1886 s)
+    gamma=1e-05, C=1  fold 2: AP 0.2034  (2217 s)
+    gamma=1e-05, C=0.1  fold 4: AP 0.1794  (2770 s)
+    gamma=1e-05, C=1  fold 3: AP 0.2616  (1849 s)
+    gamma=1e-05, C=1  fold 4: AP 0.2431  (1872 s)
+    gamma=1e-05, C=10  fold 1: AP 0.2427  (1508 s)
+    gamma=1e-05, C=10  fold 0: AP 0.2832  (1848 s)
+    gamma=1e-05, C=10  fold 2: AP 0.2443  (1540 s)
+    gamma=1e-05, C=10  fold 3: AP 0.2785  (1527 s)
+    gamma=1e-05, C=10  fold 4: AP 0.2669  (1528 s)
+    gamma=3e-05, C=0.1  fold 0: AP 0.2000  (2214 s)
+    gamma=3e-05, C=0.1  fold 1: AP 0.1906  (2191 s)
+    gamma=3e-05, C=0.1  fold 2: AP 0.1734  (2253 s)
+    gamma=3e-05, C=0.1  fold 3: AP 0.2345  (2212 s)
+    gamma=3e-05, C=0.1  fold 4: AP 0.2124  (2882 s)
+    gamma=3e-05, C=1  fold 1: AP 0.2344  (1987 s)
+    gamma=3e-05, C=1  fold 0: AP 0.2642  (2296 s)
+    gamma=3e-05, C=1  fold 2: AP 0.2250  (2064 s)
+    gamma=3e-05, C=1  fold 3: AP 0.2733  (1581 s)
+    gamma=3e-05, C=10  fold 0: AP 0.2810  (1511 s)
+    gamma=3e-05, C=1  fold 4: AP 0.2550  (1526 s)
+    gamma=3e-05, C=10  fold 1: AP 0.2557  (1469 s)
+    gamma=3e-05, C=10  fold 3: AP 0.2796  (1250 s)
+    gamma=3e-05, C=10  fold 4: AP 0.2669  (1249 s)
+    gamma=3e-05, C=10  fold 2: AP 0.2482  (1472 s)
+    gamma=0.0001, C=0.1  fold 0: AP 0.2357  (1678 s)
+    gamma=0.0001, C=0.1  fold 2: AP 0.2000  (1697 s)
+    gamma=0.0001, C=0.1  fold 3: AP 0.2557  (1682 s)
+    gamma=0.0001, C=0.1  fold 1: AP 0.2207  (2033 s)
+    gamma=0.0001, C=0.1  fold 4: AP 0.2402  (1644 s)
+    gamma=0.0001, C=1  fold 1: AP 0.2413  (1406 s)
+    gamma=0.0001, C=1  fold 0: AP 0.2675  (1446 s)
+    gamma=0.0001, C=1  fold 2: AP 0.2310  (1447 s)
+    gamma=0.0001, C=1  fold 3: AP 0.2719  (1432 s)
+    gamma=0.0001, C=10  fold 0: AP 0.2628  (1214 s)
+    gamma=0.0001, C=10  fold 1: AP 0.2535  (1142 s)
+    gamma=0.0001, C=1  fold 4: AP 0.2652  (1680 s)
+    gamma=0.0001, C=10  fold 2: AP 0.2369  (1180 s)
+    gamma=0.0001, C=10  fold 3: AP 0.2691  (1150 s)
+    gamma=0.0001, C=10  fold 4: AP 0.2734  (1144 s)
+    gamma=0.0003, C=0.1  fold 1: AP 0.2286  (1510 s)
+    gamma=0.0003, C=0.1  fold 0: AP 0.2258  (1929 s)
+    gamma=0.0003, C=0.1  fold 2: AP 0.1991  (1512 s)
+    gamma=0.0003, C=0.1  fold 3: AP 0.2531  (1814 s)
+    gamma=0.0003, C=0.1  fold 4: AP 0.2426  (1493 s)
+    gamma=0.0003, C=1  fold 0: AP 0.2403  (1476 s)
+    gamma=0.0003, C=1  fold 1: AP 0.2387  (1195 s)
+    gamma=0.0003, C=1  fold 2: AP 0.2144  (1280 s)
+    gamma=0.0003, C=1  fold 3: AP 0.2547  (1258 s)
+    gamma=0.0003, C=10  fold 0: AP 0.2352  (1108 s)
+    gamma=0.0003, C=1  fold 4: AP 0.2572  (1491 s)
+    gamma=0.0003, C=10  fold 1: AP 0.2402  (1022 s)
+    gamma=0.0003, C=10  fold 3: AP 0.2465  (928 s)
+    gamma=0.0003, C=10  fold 2: AP 0.2097  (1105 s)
+    gamma=0.0003, C=10  fold 4: AP 0.2672  (861 s)
+            setting  ap_mean  diff_mean  diff_se  not_worse  best  chosen
+ gamma=1e-05, C=0.1   0.1592    -0.1071   0.0082      False False   False
+   gamma=1e-05, C=1   0.2350    -0.0313   0.0047      False False   False
+  gamma=1e-05, C=10   0.2631    -0.0032   0.0026      False False   False
+ gamma=3e-05, C=0.1   0.2022    -0.0641   0.0065      False False   False
+   gamma=3e-05, C=1   0.2504    -0.0159   0.0031      False False   False
+  gamma=3e-05, C=10   0.2663     0.0000   0.0000       True  True    True
+gamma=0.0001, C=0.1   0.2305    -0.0358   0.0049      False False   False
+  gamma=0.0001, C=1   0.2554    -0.0109   0.0028      False False   False
+ gamma=0.0001, C=10   0.2591    -0.0071   0.0043      False False   False
+gamma=0.0003, C=0.1   0.2298    -0.0364   0.0065      False False   False
+  gamma=0.0003, C=1   0.2411    -0.0252   0.0056      False False   False
+ gamma=0.0003, C=10   0.2398    -0.0265   0.0084      False False   False
+  chosen: gamma=3e-05, C=10
+{
+  "model": "svm",
+  "settings": {
+    "gamma": 3e-05,
+    "C": 10.0
+  },
+  "note": "1024 YAMNet numbers per window; RBF kernel, all goal windows + 10 others per goal window",
+  "cut_off": "scores scaled per match (median-max)",
+  "cv_ap": 0.2663,
+  "threshold": 0.75,
+  "threshold_at_edge": false,
+  "val_matches": 79,
+  "val_f1": 0.49,
+  "val_f1_range": [
+    0.4329,
+    0.5467
+  ],
+  "val_precision": 0.5007,
+  "val_recall": 0.5811,
+  "pooled_f1": 0.4875,
+  "events_per_match": 4.51,
+  "goals_found": 156,
+  "goals_missed": 128,
+  "false_alarms": 200,
+  "matches_without_event": 0,
+  "final_fit_seconds": 240.6,
+  "minutes_this_run": 435.6
+}

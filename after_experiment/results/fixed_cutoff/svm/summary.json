@@ -1,0 +1,27 @@
+{
+  "model": "svm",
+  "settings": {
+    "gamma": 0.001,
+    "C": 10.0
+  },
+  "note": "RBF kernel, trained on all goal windows + 10 random others per goal window",
+  "cv_ap": 0.3005,
+  "threshold": 0.94,
+  "threshold_at_edge": false,
+  "val_matches": 79,
+  "val_f1": 0.4921,
+  "val_f1_range": [
+    0.4309,
+    0.5526
+  ],
+  "val_precision": 0.5138,
+  "val_recall": 0.6029,
+  "pooled_f1": 0.5188,
+  "events_per_match": 4.51,
+  "goals_found": 166,
+  "goals_missed": 118,
+  "false_alarms": 190,
+  "matches_without_event": 6,
+  "final_fit_seconds": 20.9,
+  "minutes_this_run": 10.9
+}

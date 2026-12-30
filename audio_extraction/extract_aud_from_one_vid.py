@@ -1,3 +1,4 @@
+"""Extracts 16 kHz mono FLAC audio from a match video and checks it."""
 import subprocess
 import os
 import sys
@@ -5,15 +6,16 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-SAMPLE_RATE = 16000 #beacuse we convert aud tract to 16KHz
+SAMPLE_RATE = 16000
 
-# to check if the audio is useable
+# audio checks
 MAX_DURATION_DIFF_S = 1.0
 SILENCE_RMS = 1e-4
 MAX_SILENT_FRACTION = 0.02
 
 
 def extract_audio(video, out):
+    """Extracts the audio track as 16 kHz mono FLAC."""
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
 
@@ -36,19 +38,18 @@ def extract_audio(video, out):
     subprocess.run(command, check=True)
 
 def vid_duration(vid_path):
-    # returns duration of video in seconds
+    """Returns the video duration in seconds."""
     result = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(vid_path)],
                             capture_output=True, text=True, check=True,)
     return float(result.stdout.strip())
 
 def audio_problem(audio_path, video_path):
+    """Returns a description of the audio problem, or None if the audio is fine."""
     samples, sr = sf.read(audio_path, dtype="float32")
 
-    # checking if lenght if audio and video is same
-    # 1 sec diff is accepted
+    # audio and video lengths must agree within MAX_DURATION_DIFF_S
     aud_seconds = len(samples)/sr
     vid_seconds = vid_duration(video_path)
-    # print(aud_seconds, vid_seconds)
 
     if abs(aud_seconds - vid_seconds) > MAX_DURATION_DIFF_S:
         return f"audio is {aud_seconds:.1f} s long but the video is {vid_seconds:.1f}"
@@ -63,7 +64,6 @@ def audio_problem(audio_path, video_path):
     return None
 
 
-
 if __name__ == "__main__":
     video_path, audio_path = "data/SoccerNet/england_epl/2014-2015/2015-02-21 - 18-00 Chelsea 1 - 1 Burnley/1_224p.mkv", "data/audio/trail/1.flac"
     if not os.path.exists(audio_path):
@@ -76,6 +76,3 @@ if __name__ == "__main__":
     audio_prob = audio_problem(audio_path, video_path)
     print("OK. No problems in the audio" if audio_prob is None else "PROBLEM: " + audio_prob)
 
-# Video --> stream|codec_name=vorbis|sample_rate=48000|channels=2 | format|duration=2700.003000
-
-# Audio --> stream|codec_name=flac|sample_rate=16000|channels=1 | format|duration=2700.017688

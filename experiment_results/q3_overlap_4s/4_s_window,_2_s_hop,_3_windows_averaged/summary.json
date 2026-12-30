@@ -1,0 +1,24 @@
+{
+  "setup": "4 s window, 2 s hop, 3 windows averaged",
+  "window_s": 4.0,
+  "hop_s": 2.0,
+  "context": [],
+  "n_features": 31,
+  "C": 0.1,
+  "cv_ap": 0.2905,
+  "threshold": 0.91,
+  "threshold_at_edge": false,
+  "val_matches": 79,
+  "val_f1": 0.482,
+  "val_f1_range": [
+    0.423,
+    0.5405
+  ],
+  "val_precision": 0.4328,
+  "val_recall": 0.7065,
+  "events_per_match": 6.44,
+  "goals_found": 197,
+  "false_alarms": 312,
+  "matches_without_event": 3,
+  "minutes": 0.2
+}

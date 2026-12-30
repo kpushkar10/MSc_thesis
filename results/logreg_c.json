@@ -1,0 +1,10 @@
+{
+  "C": 0.0001,
+  "rule": "smallest C with (mean AP difference from best C, per fold) + 1 standard error >= 0",
+  "tuned_on": "train, GroupKFold(5) by match",
+  "mean_ap": 0.2081,
+  "difference_from_best": -0.0024,
+  "difference_se": 0.0027,
+  "best_C_by_mean": 0.01,
+  "best_mean_ap": 0.2105
+}

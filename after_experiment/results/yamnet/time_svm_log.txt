@@ -1,0 +1,1 @@
+svm {'setting': 'gamma=0.0001, C=10', 'fold': 0, 'ap': np.float64(0.26282211861842497), 'auc': np.float64(0.8785965301813168), 'seconds': 579.0} total 579 s

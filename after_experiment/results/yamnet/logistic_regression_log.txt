@@ -1,0 +1,80 @@
+
+== logistic_regression: 649,692 train windows x 1024 numbers, 4,060 goal windows
+  8 settings x 5 folds: 40 fits to do, 0 already done
+    C=1e-06  fold 0: AP 0.2120  (7 s)
+    C=1e-06  fold 1: AP 0.1939  (6 s)
+    C=1e-06  fold 2: AP 0.1843  (11 s)
+    C=1e-06  fold 3: AP 0.2400  (9 s)
+    C=1e-06  fold 4: AP 0.2347  (8 s)
+    C=1e-05  fold 0: AP 0.2973  (13 s)
+    C=1e-05  fold 1: AP 0.2539  (13 s)
+    C=1e-05  fold 2: AP 0.2538  (5 s)
+    C=1e-05  fold 3: AP 0.2879  (18 s)
+    C=1e-05  fold 4: AP 0.2868  (14 s)
+    C=0.0001  fold 0: AP 0.3084  (21 s)
+    C=0.0001  fold 1: AP 0.2667  (16 s)
+    C=0.0001  fold 2: AP 0.2847  (18 s)
+    C=0.0001  fold 3: AP 0.2909  (21 s)
+    C=0.0001  fold 4: AP 0.2992  (12 s)
+    C=0.001  fold 0: AP 0.2800  (21 s)
+    C=0.001  fold 1: AP 0.2577  (12 s)
+    C=0.001  fold 2: AP 0.2759  (18 s)
+    C=0.001  fold 3: AP 0.2711  (26 s)
+    C=0.001  fold 4: AP 0.2834  (35 s)
+    C=0.01  fold 0: AP 0.2660  (32 s)
+    C=0.01  fold 1: AP 0.2521  (34 s)
+    C=0.01  fold 2: AP 0.2504  (33 s)
+    C=0.01  fold 3: AP 0.2579  (32 s)
+    C=0.01  fold 4: AP 0.2714  (22 s)
+    C=0.1  fold 0: AP 0.2534  (67 s)
+    C=0.1  fold 1: AP 0.2293  (68 s)
+    C=0.1  fold 2: AP 0.2400  (49 s)
+    C=0.1  fold 3: AP 0.2417  (76 s)
+    C=0.1  fold 4: AP 0.2521  (55 s)
+    C=1  fold 0: AP 0.2545  (90 s)
+    C=1  fold 1: AP 0.2043  (70 s)
+    C=1  fold 2: AP 0.2371  (53 s)
+    C=1  fold 3: AP 0.2259  (94 s)
+    C=1  fold 4: AP 0.2413  (59 s)
+    C=10  fold 0: AP 0.2514  (60 s)
+    C=10  fold 1: AP 0.2017  (113 s)
+    C=10  fold 2: AP 0.2353  (54 s)
+    C=10  fold 3: AP 0.2217  (121 s)
+    C=10  fold 4: AP 0.2394  (59 s)
+ setting  ap_mean  diff_mean  diff_se  not_worse  best  chosen
+ C=1e-06   0.2130    -0.0770   0.0094      False False   False
+ C=1e-05   0.2759    -0.0140   0.0046      False False   False
+C=0.0001   0.2900     0.0000   0.0000       True  True    True
+ C=0.001   0.2736    -0.0163   0.0037      False False   False
+  C=0.01   0.2596    -0.0304   0.0046      False False   False
+   C=0.1   0.2433    -0.0467   0.0029      False False   False
+     C=1   0.2326    -0.0574   0.0031      False False   False
+    C=10   0.2299    -0.0601   0.0034      False False   False
+  chosen: C=0.0001
+{
+  "model": "logistic_regression",
+  "settings": {
+    "C": 0.0001
+  },
+  "note": "1024 YAMNet numbers per window (mean of the 0.96 s patches whose centre is in the window)",
+  "cut_off": "scores scaled per match",
+  "cv_ap": 0.29,
+  "threshold": 0.87,
+  "threshold_at_edge": false,
+  "val_matches": 79,
+  "val_f1": 0.4485,
+  "val_f1_range": [
+    0.3882,
+    0.5087
+  ],
+  "val_precision": 0.5044,
+  "val_recall": 0.5258,
+  "pooled_f1": 0.3705,
+  "events_per_match": 6.52,
+  "goals_found": 148,
+  "goals_missed": 136,
+  "false_alarms": 367,
+  "matches_without_event": 0,
+  "final_fit_seconds": 8.7,
+  "minutes_this_run": 26.7
+}

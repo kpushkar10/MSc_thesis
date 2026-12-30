@@ -1,0 +1,28 @@
+{
+  "model": "random_forest",
+  "settings": {
+    "min_samples_leaf": 30,
+    "max_features": 100
+  },
+  "note": "1024 YAMNet numbers per window; 300 trees (100 while choosing the settings)",
+  "cut_off": "scores scaled per match (median-max)",
+  "cv_ap": 0.245,
+  "threshold": 0.74,
+  "threshold_at_edge": false,
+  "val_matches": 79,
+  "val_f1": 0.5172,
+  "val_f1_range": [
+    0.4545,
+    0.5792
+  ],
+  "val_precision": 0.5633,
+  "val_recall": 0.5667,
+  "pooled_f1": 0.5242,
+  "events_per_match": 3.99,
+  "goals_found": 157,
+  "goals_missed": 127,
+  "false_alarms": 158,
+  "matches_without_event": 0,
+  "final_fit_seconds": 1232.2,
+  "minutes_this_run": 169.9
+}

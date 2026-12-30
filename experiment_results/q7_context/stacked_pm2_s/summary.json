@@ -1,0 +1,27 @@
+{
+  "setup": "stacked \u00b12 s",
+  "window_s": 1.0,
+  "hop_s": 0.5,
+  "context": [
+    "stack",
+    2.0
+  ],
+  "n_features": 155,
+  "C": 0.0001,
+  "cv_ap": 0.3302,
+  "threshold": 0.97,
+  "threshold_at_edge": false,
+  "val_matches": 79,
+  "val_f1": 0.517,
+  "val_f1_range": [
+    0.4541,
+    0.5803
+  ],
+  "val_precision": 0.5424,
+  "val_recall": 0.6307,
+  "events_per_match": 4.44,
+  "goals_found": 172,
+  "false_alarms": 179,
+  "matches_without_event": 6,
+  "minutes": 5.3
+}

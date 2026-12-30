@@ -1,9 +1,6 @@
-"""
-cut audio into short frames and compute three simple features per frame:
-RMS loudness, zero-crossing rate and spectral centroid
+"""Frame features: RMS loudness, zero-crossing rate and spectral centroid (25 ms frames, 10 ms hop).
 
-when running from the project folder:
-    python handcrafted/features.py frames 0     (training match 0)
+Usage: python handcrafted_features/features.py frames 0
 """
 
 import sys
@@ -16,36 +13,36 @@ import soundfile as sf
 sys.path.insert(0, str(Path.cwd()))
 from utils import utils
 
-FRAME = 400          # 400 samples = 25 ms: one frame
-FRAME_HOP = 160      # 160 samples = 10 ms
-FLOOR_DB = -80.0     # anythiny below this we don't consider, becasue it will be too silient
+FRAME = 400          # 25 ms
+FRAME_HOP = 160      # 10 ms
+FLOOR_DB = -80.0     # dB floor
 
-FRAMES_PER_WINDOW = 1 + (utils.WINDOW - FRAME) // FRAME_HOP   # 98 frames fit in one 1 s window
+FRAMES_PER_WINDOW = 1 + (utils.WINDOW - FRAME) // FRAME_HOP
 FRAMES_PER_HOP = utils.HOP // FRAME_HOP
 
 def frame_rms_db(samples):
-    """Loudness of every frame, in dB."""
+    """Returns the RMS loudness of every frame in dB."""
     rms = librosa.feature.rms(y=samples, frame_length=FRAME, hop_length=FRAME_HOP, center=False)[0]
-    floor = 10 ** (FLOOR_DB / 20)                    # -80 dB as an RMS value = 0.0001
+    floor = 10 ** (FLOOR_DB / 20)
     return 20 * np.log10(np.maximum(rms, floor))
 
 def frame_zcr(samples):
-    """Zero-crossing rate of every frame: how many times the wave changes sign / the frame length."""
+    """Returns the zero-crossing rate of every frame."""
     return librosa.feature.zero_crossing_rate(samples, frame_length=FRAME, hop_length=FRAME_HOP, center=False)[0]
 
 def frame_centroid(samples):
-    """Spectral centroid of every frame, in Hz: the 'centre of mass' of its frequencies."""
+    """Returns the spectral centroid of every frame in Hz."""
     return librosa.feature.spectral_centroid(
         y=samples, sr=utils.SAMPLE_RATE, n_fft=FRAME, hop_length=FRAME_HOP, center=False,
     )[0]
 
 def window_frames(values, i):
-    """The 98 frame values that belong to window i."""
+    """Returns the frame values of window i."""
     start = i * FRAMES_PER_HOP
     return values[start:start + FRAMES_PER_WINDOW]
 
 def describe(name, i, time, features):
-    """Print a short summary of the three features in window i (whose centre is at `time` seconds)."""
+    """Prints a summary of the three features in window i."""
     print(f"\n{name}: window {i}, {utils.mmss(time)} into the half")
     for feature, values in features.items():
         v = window_frames(values, i)
@@ -53,16 +50,15 @@ def describe(name, i, time, features):
 
 
 def check_frames(number):
-    """compare one second at a goal with one ordinary second, in a training match"""
+    """Compares the features at a goal with a calm moment in a training match."""
     game = utils.games_in("train")[number]
     goals = utils.load_goals(game)
-    half = 1 if goals[1] else 2 # choosing a half that has a goal
+    half = 1 if goals[1] else 2
     goal = goals[half][0]
 
 
     samples, sr = sf.read(str(utils.audio_path(game, half)), dtype="float32")
 
-    # get the features
     features = {
         "rms_db": frame_rms_db(samples),
         "zcr": frame_zcr(samples),
@@ -79,9 +75,9 @@ def check_frames(number):
     assert len(last) == FRAMES_PER_WINDOW, "the last window does not have 98 frames"
 
     times = utils.window_times(n_windows)
-    calm = goal - 120 if goal >= 120 else goal + 120             # 2 minutes before (or after, if the goal is early)
-    goal_window = int(np.argmin(np.abs(times - (goal + 1))))      # 1 s after the goal: about when the crowd peaks
-    calm_window = int(np.argmin(np.abs(times - calm)))            # the window whose centre is closest to `calm`
+    calm = goal - 120 if goal >= 120 else goal + 120             # 2 minutes before the goal (after, if the goal is early)
+    goal_window = int(np.argmin(np.abs(times - (goal + 1))))
+    calm_window = int(np.argmin(np.abs(times - calm)))
     print(f"goal at {utils.mmss(goal)}")
     describe("at the goal", goal_window, times[goal_window], features)
     describe("2 minutes away", calm_window, times[calm_window], features)

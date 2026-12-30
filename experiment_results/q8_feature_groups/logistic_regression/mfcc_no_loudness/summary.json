@@ -1,0 +1,26 @@
+{
+  "model": "mfcc_no_loudness",
+  "settings": {
+    "C": 1e-05
+  },
+  "note": "24 of the 31 features: mfcc_2_mean, mfcc_3_mean, mfcc_4_mean, mfcc_5_mean, mfcc_6_mean, mfcc_7_mean, mfcc_8_mean, mfcc_9_mean, mfcc_10_mean, mfcc_11_mean, mfcc_12_mean, mfcc_13_mean, delta_2_mean, delta_3_mean, delta_4_mean, delta_5_mean, delta_6_mean, delta_7_mean, delta_8_mean, delta_9_mean, delta_10_mean, delta_11_mean, delta_12_mean, delta_13_mean",
+  "cv_ap": 0.2328,
+  "threshold": 0.89,
+  "threshold_at_edge": false,
+  "val_matches": 79,
+  "val_f1": 0.4359,
+  "val_f1_range": [
+    0.3767,
+    0.4943
+  ],
+  "val_precision": 0.379,
+  "val_recall": 0.6468,
+  "pooled_f1": 0.4331,
+  "events_per_match": 6.81,
+  "goals_found": 178,
+  "goals_missed": 106,
+  "false_alarms": 360,
+  "matches_without_event": 0,
+  "final_fit_seconds": 0.2,
+  "minutes_this_run": 0.2
+}

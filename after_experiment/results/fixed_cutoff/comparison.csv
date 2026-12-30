@@ -1,0 +1,5 @@
+model,cv_ap,threshold,f1,precision,recall,pooled_f1,goals_found,goals_missed,false_alarms,events_per_match,no_event_matches
+baseline,,0.96,0.3448,0.3936,0.4131,0.3173,119,165,347,5.8987,0
+logistic_regression,0.2905,0.98,0.5154,0.5198,0.6334,0.5463,177,107,187,4.6076,6
+random_forest,0.3077,0.61,0.5441,0.5684,0.6101,0.5784,166,118,124,3.6709,5
+svm,0.3005,0.94,0.4921,0.5138,0.6029,0.5188,166,118,190,4.5063,6

@@ -1,0 +1,22 @@
+compared,f1_difference,low,high,better,worse,verdict
+"31 features, logistic regression minus loudness baseline",0.2078,0.1373,0.2767,55,15,clearly better
+"31 features, random forest minus loudness baseline",0.2269,0.158,0.2951,59,18,clearly better
+"31 features, SVM minus loudness baseline",0.1725,0.1108,0.2346,51,23,clearly better
+"YAMNet, logistic regression minus loudness baseline",0.1541,0.0893,0.2223,48,24,clearly better
+"YAMNet, random forest minus loudness baseline",0.1789,0.105,0.2538,51,24,clearly better
+"YAMNet, SVM minus loudness baseline",0.1551,0.0874,0.2289,47,29,clearly better
+"31 features, random forest minus 31 features, logistic regression",0.019,-0.0337,0.0736,34,34,no clear difference
+"31 features, SVM minus 31 features, logistic regression",-0.0353,-0.0798,0.009,18,39,no clear difference
+"YAMNet, logistic regression minus 31 features, logistic regression",-0.0537,-0.1125,0.0061,29,46,no clear difference
+"YAMNet, random forest minus 31 features, logistic regression",-0.029,-0.0938,0.0361,34,38,no clear difference
+"YAMNet, SVM minus 31 features, logistic regression",-0.0527,-0.113,0.0082,26,46,no clear difference
+"31 features, SVM minus 31 features, random forest",-0.0543,-0.1072,-0.0013,26,45,clearly worse
+"YAMNet, logistic regression minus 31 features, random forest",-0.0728,-0.1384,-0.0038,28,53,clearly worse
+"YAMNet, random forest minus 31 features, random forest",-0.048,-0.1186,0.0234,31,44,no clear difference
+"YAMNet, SVM minus 31 features, random forest",-0.0717,-0.1411,-0.0004,27,44,clearly worse
+"YAMNet, logistic regression minus 31 features, SVM",-0.0184,-0.0764,0.0414,30,46,no clear difference
+"YAMNet, random forest minus 31 features, SVM",0.0063,-0.0618,0.0743,41,36,no clear difference
+"YAMNet, SVM minus 31 features, SVM",-0.0174,-0.0793,0.0474,33,42,no clear difference
+"YAMNet, random forest minus YAMNet, logistic regression",0.0247,-0.0306,0.0799,37,34,no clear difference
+"YAMNet, SVM minus YAMNet, logistic regression",0.001,-0.0312,0.0328,32,27,no clear difference
+"YAMNet, SVM minus YAMNet, random forest",-0.0237,-0.0805,0.0328,30,38,no clear difference

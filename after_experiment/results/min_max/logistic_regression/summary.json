@@ -1,0 +1,27 @@
+{
+  "model": "logistic_regression",
+  "settings": {
+    "C": 0.1
+  },
+  "note": "",
+  "cut_off": "scores scaled per match",
+  "cv_ap": 0.2905,
+  "threshold": 0.87,
+  "threshold_at_edge": false,
+  "val_matches": 79,
+  "val_f1": 0.5898,
+  "val_f1_range": [
+    0.5317,
+    0.6487
+  ],
+  "val_precision": 0.6404,
+  "val_recall": 0.6527,
+  "pooled_f1": 0.5681,
+  "events_per_match": 4.11,
+  "goals_found": 173,
+  "goals_missed": 111,
+  "false_alarms": 152,
+  "matches_without_event": 0,
+  "final_fit_seconds": 0.4,
+  "minutes_this_run": 0.0
+}

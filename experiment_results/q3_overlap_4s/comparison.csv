@@ -1,0 +1,6 @@
+setup,numbers_per_window,C,cv_ap,threshold,val_f1,precision,recall,events_per_match,goals_found,false_alarms,no_event_matches,f1_difference,difference_low,difference_high,better,worse
+4 s window,31,0.1,0.2879,0.97,0.5161,0.4964,0.6781,5.34,190,232,4,0.0,0.0,0.0,0,0
+"4 s window, 2 s hop, no smoothing",31,0.1,0.2905,0.98,0.5154,0.5198,0.6334,4.61,177,187,6,-0.0008,-0.0402,0.0365,32,19
+"4 s window, 2 s hop, 3 windows averaged",31,0.1,0.2905,0.91,0.482,0.4328,0.7065,6.44,197,312,3,-0.0342,-0.0685,-0.0,18,41
+"4 s window, 4 s hop (no overlap)",31,0.1,0.29,0.96,0.4693,0.4378,0.6591,6.06,182,297,1,-0.0468,-0.0852,-0.0065,14,43
+"1 s window, 0.5 s hop (current)",31,1e-05,0.189,0.91,0.4675,0.4425,0.6744,6.48,186,326,2,-0.0486,-0.0873,-0.006,19,44

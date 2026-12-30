@@ -1,0 +1,7 @@
+setting,ap_mean,diff_mean,diff_se,not_worse,best,chosen
+"min_samples_leaf=1000, max_features=9",0.2139639034542212,-0.06478588030670476,0.004897704837872799,False,False,False
+"min_samples_leaf=300, max_features=9",0.24413908327407122,-0.03461070048685474,0.0032685087797143593,False,False,False
+"min_samples_leaf=100, max_features=9",0.262090103332128,-0.01665968042879797,0.0021966146141126903,False,False,False
+"min_samples_leaf=30, max_features=9",0.2746641040970103,-0.0040856796639156204,0.0032457430901132955,False,False,False
+"min_samples_leaf=10, max_features=9",0.27874978376092596,0.0,0.0,True,True,True
+"min_samples_leaf=3, max_features=9",0.26241109730782347,-0.016338686453102498,0.0010739976775828134,False,False,False

@@ -1,0 +1,28 @@
+{
+  "model": "svm",
+  "settings": {
+    "gamma": 3e-05,
+    "C": 10.0
+  },
+  "note": "1024 YAMNet numbers per window; RBF kernel, all goal windows + 10 others per goal window",
+  "cut_off": "scores scaled per match (median-max)",
+  "cv_ap": 0.2663,
+  "threshold": 0.75,
+  "threshold_at_edge": false,
+  "val_matches": 79,
+  "val_f1": 0.49,
+  "val_f1_range": [
+    0.4329,
+    0.5467
+  ],
+  "val_precision": 0.5007,
+  "val_recall": 0.5811,
+  "pooled_f1": 0.4875,
+  "events_per_match": 4.51,
+  "goals_found": 156,
+  "goals_missed": 128,
+  "false_alarms": 200,
+  "matches_without_event": 0,
+  "final_fit_seconds": 240.6,
+  "minutes_this_run": 435.6
+}

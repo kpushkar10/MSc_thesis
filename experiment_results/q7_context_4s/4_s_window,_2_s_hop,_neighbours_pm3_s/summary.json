@@ -1,0 +1,27 @@
+{
+  "setup": "4 s window, 2 s hop, neighbours \u00b13 s",
+  "window_s": 4.0,
+  "hop_s": 2.0,
+  "context": [
+    "sides",
+    3.0
+  ],
+  "n_features": 93,
+  "C": 0.001,
+  "cv_ap": 0.4708,
+  "threshold": 0.994,
+  "threshold_at_edge": false,
+  "val_matches": 79,
+  "val_f1": 0.5333,
+  "val_f1_range": [
+    0.4734,
+    0.5912
+  ],
+  "val_precision": 0.6061,
+  "val_recall": 0.5895,
+  "events_per_match": 3.59,
+  "goals_found": 160,
+  "false_alarms": 124,
+  "matches_without_event": 5,
+  "minutes": 0.6
+}

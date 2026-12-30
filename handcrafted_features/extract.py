@@ -1,11 +1,8 @@
-"""
-compute the 31 window features of all 100 matches (200 halves) once,
-and save them as one .npy file per half in data/features/. Later chunks only load them.
+"""Computes the 31 window features of every half once and saves them to data/features/.
 
-usage:
-    python handcrafted_features/extract.py run        (compute every half that is not saved yet)
-    python handcrafted_features/extract.py run 2      (the same, with 2 halves at a time instead of 4)
-    python handcrafted_features/extract.py check      (check all 200 saved files)
+Usage:
+    python handcrafted_features/extract.py run [jobs]    computes every half not yet saved
+    python handcrafted_features/extract.py check         checks all saved files
 """
 import sys
 import time
@@ -15,27 +12,27 @@ import numpy as np
 import soundfile as sf
 from joblib import Parallel, delayed
 
-sys.path.insert(0, str(Path.cwd()))  # the project folder, so that "utils" can be found
+sys.path.insert(0, str(Path.cwd()))
 from utils import utils
 import windows
 
 FEATURES_DIR = Path("data/features")
-SPLITS = ["train", "val", "test"]     # test features use no labels, so computing them now is fine
-JOBS = 4                              # halves computed at the same time (each one needs about 1.5 GB of memory)
+SPLITS = ["train", "val", "test"]
+JOBS = 4                              # halves computed in parallel
 
 
 def feature_path(game, half):
-    """data/features/<game>/1.npy: the same folders as data/audio/<game>/1.flac"""
+    """Returns the feature file path of one half."""
     return FEATURES_DIR / game / f"{half}.npy"
 
 
 def load_features(game, half):
-    """The saved window features of one half: shape (number of windows, 31)."""
+    """Loads the saved window features of one half: (windows, 31)."""
     return np.load(feature_path(game, half))
 
 
 def all_halves():
-    """Every (split, game, half) of the 100 matches, in a fixed order."""
+    """Returns every (split, game, half) in a fixed order."""
     return [(split, game, half)
             for split in SPLITS
             for game in utils.games_in(split)
@@ -43,14 +40,14 @@ def all_halves():
 
 
 def extract_one(game, half):
-    """Compute and save one half. Returns how many windows it had and how long it took."""
+    """Computes and saves one half; returns its window count and run time."""
     start = time.time()
     x = windows.window_features(utils.audio_path(game, half))
     path = feature_path(game, half)
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(f"{half}.unfinished.npy")
     np.save(temporary, x)
-    temporary.rename(path)          # only a complete file gets the real name
+    temporary.rename(path)
     return len(x), time.time() - start
 
 
@@ -60,7 +57,7 @@ def run(jobs=JOBS):
     print(f"{len(all_halves())} halves, {len(all_halves()) - len(todo)} already saved, "
           f"{len(todo)} to compute ({jobs} at a time)")
     if not todo:
-        return                      # everything is saved already: nothing to do
+        return
     start = time.time()
     results = Parallel(n_jobs=jobs, return_as="generator")(
         delayed(extract_one)(game, half) for split, game, half in todo)
@@ -70,7 +67,7 @@ def run(jobs=JOBS):
 
 
 def check():
-    """check: 200 files, the right shape, float32, no NaN, and the same as a fresh computation."""
+    """Checks every saved file's shape, dtype and values against a fresh computation."""
     rows = {split: 0 for split in SPLITS}
     size = 0
     for split, game, half in all_halves():

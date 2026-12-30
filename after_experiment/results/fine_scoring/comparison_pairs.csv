@@ -1,0 +1,8 @@
+compared,f1_difference,low,high,better,worse,verdict
+"logistic_regression, every 0.5 s minus logistic_regression, every 2 s",0.0416,0.0101,0.0732,25,17,clearly better
+"random_forest, every 0.5 s minus random_forest, every 2 s",0.0142,-0.0109,0.0407,19,15,no clear difference
+"svm, every 0.5 s minus svm, every 2 s",0.0735,0.0336,0.1111,36,15,clearly better
+"LR trained every 0.5 s minus logistic_regression, every 0.5 s",0.0098,-0.0009,0.0221,10,3,no clear difference
+"random_forest, every 0.5 s minus logistic_regression, every 0.5 s",-0.0397,-0.0931,0.0141,25,33,no clear difference
+"svm, every 0.5 s minus logistic_regression, every 0.5 s",-0.0151,-0.0482,0.0176,21,27,no clear difference
+"svm, every 0.5 s minus random_forest, every 0.5 s",0.0246,-0.029,0.0802,31,27,no clear difference

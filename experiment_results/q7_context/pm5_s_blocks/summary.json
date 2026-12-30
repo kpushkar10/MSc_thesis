@@ -1,0 +1,27 @@
+{
+  "setup": "\u00b15 s blocks",
+  "window_s": 1.0,
+  "hop_s": 0.5,
+  "context": [
+    "blocks",
+    5.0
+  ],
+  "n_features": 93,
+  "C": 0.001,
+  "cv_ap": 0.4724,
+  "threshold": 0.98,
+  "threshold_at_edge": false,
+  "val_matches": 79,
+  "val_f1": 0.5051,
+  "val_f1_range": [
+    0.4485,
+    0.5625
+  ],
+  "val_precision": 0.4935,
+  "val_recall": 0.6605,
+  "events_per_match": 5.41,
+  "goals_found": 180,
+  "false_alarms": 247,
+  "matches_without_event": 2,
+  "minutes": 3.5
+}

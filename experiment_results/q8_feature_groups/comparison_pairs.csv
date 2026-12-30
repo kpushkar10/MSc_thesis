@@ -1,0 +1,16 @@
+compared,f1_difference,low,high,better,worse,verdict
+"baseline, 4 s windows minus baseline (O3)",0.0255,-0.0162,0.0676,24,23,no clear difference
+logistic_regression: rms_only minus baseline (O3),-0.0418,-0.0929,0.0063,30,32,no clear difference
+"logistic_regression: rms_only minus baseline, 4 s windows",-0.0673,-0.1194,-0.0186,25,39,clearly worse
+logistic_regression: mfcc_only minus logistic_regression: rms_only,0.1099,0.0323,0.1876,49,25,clearly better
+logistic_regression: mfcc_no_loudness minus logistic_regression: rms_only,0.1329,0.0564,0.2104,54,22,clearly better
+logistic_regression: all_features minus logistic_regression: rms_only,0.2124,0.1287,0.2936,56,18,clearly better
+logistic_regression: all_features minus logistic_regression: mfcc_only,0.1024,0.0534,0.154,44,20,clearly better
+logistic_regression: mfcc_only minus logistic_regression: mfcc_no_loudness,-0.0229,-0.0577,0.0089,35,27,no clear difference
+random_forest: rms_only minus baseline (O3),-0.0442,-0.0993,0.0152,24,41,no clear difference
+"random_forest: rms_only minus baseline, 4 s windows",-0.0696,-0.1234,-0.0166,23,41,clearly worse
+random_forest: mfcc_only minus random_forest: rms_only,0.1986,0.1187,0.2771,52,22,clearly better
+random_forest: mfcc_no_loudness minus random_forest: rms_only,0.1893,0.1121,0.2652,49,22,clearly better
+random_forest: all_features minus random_forest: rms_only,0.2435,0.1621,0.3219,56,16,clearly better
+random_forest: all_features minus random_forest: mfcc_only,0.0449,0.0185,0.0719,31,14,clearly better
+random_forest: mfcc_only minus random_forest: mfcc_no_loudness,0.0093,-0.0169,0.0358,26,13,no clear difference

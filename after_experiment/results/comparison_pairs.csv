@@ -1,0 +1,7 @@
+compared,f1_difference,low,high,better,worse,verdict
+logistic_regression minus baseline,0.2524,0.1777,0.3277,56,14,clearly better
+random_forest minus baseline,0.2316,0.1534,0.3089,56,15,clearly better
+svm minus baseline,0.2047,0.1277,0.285,54,17,clearly better
+random_forest minus logistic_regression,-0.0208,-0.0761,0.0331,29,32,no clear difference
+svm minus logistic_regression,-0.0477,-0.0856,-0.0113,19,33,clearly worse
+svm minus random_forest,-0.0269,-0.0827,0.0289,30,38,no clear difference
